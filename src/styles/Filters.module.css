@@ -1,0 +1,89 @@
+.filters {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: clamp(1rem, 3vw, 2rem);
+  flex-wrap: wrap;
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+  width: 100%;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.3rem, 1vw, 0.5rem);
+  flex: 1;
+}
+
+.categoryBtn {
+  padding: clamp(0.5rem, 1.5vw, 0.75rem) clamp(0.75rem, 2vw, 1rem);
+  background-color: white;
+  border: 1px solid var(--gray);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: var(--font-size-base);
+  white-space: nowrap;
+}
+
+.categoryBtn:hover, .categoryBtn.active {
+  background-color: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.viewOptions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  font-size: var(--font-size-base);
+}
+
+.itemsPerPage {
+  padding: clamp(0.4rem, 1.2vw, 0.6rem);
+  border: 1px solid var(--gray);
+  border-radius: 4px;
+  font-size: var(--font-size-base);
+  min-width: 80px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .categories {
+    justify-content: center;
+  }
+  
+  .viewOptions {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .categories {
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+  }
+  
+  .categoryBtn {
+    flex-shrink: 0;
+  }
+}
+
+/* Для больших экранов */
+@media (min-width: 1920px) {
+  .categories {
+    gap: 1rem;
+  }
+  
+  .categoryBtn {
+    padding: 1rem 1.5rem;
+    font-size: var(--font-size-lg);
+  }
+}

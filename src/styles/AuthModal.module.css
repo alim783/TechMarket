@@ -1,0 +1,153 @@
+.authModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 1200;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+  padding: 20px;
+}
+
+.authModal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.authContent {
+  background-color: white;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 400px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.authHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid #eee;
+  background-color: var(--primary);
+  color: white;
+  border-radius: 12px 12px 0 0;
+  position: relative;
+}
+
+.authTitle {
+  font-size: 1.5rem;
+}
+
+.closeAuth {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: var(--transition);
+  position: absolute;
+  right: 1.5rem;
+  top: 1.5rem;
+}
+
+.closeAuth:hover {
+  color: var(--accent);
+}
+
+.authBody {
+  padding: 2rem;
+}
+
+.authTabs {
+  display: flex;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #eee;
+}
+
+.authTab {
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+  border-bottom: 3px solid transparent;
+  flex: 1;
+  text-align: center;
+}
+
+.authTab.active {
+  border-bottom: 3px solid var(--primary);
+  color: var(--primary);
+  font-weight: bold;
+}
+
+.authForm {
+  display: none;
+}
+
+.authForm.active {
+  display: block;
+}
+
+.formGroup {
+  margin-bottom: 1rem;
+}
+
+.formGroup label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.formGroup input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.authSubmit {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-top: 1rem;
+}
+
+.authSubmit:hover:not(:disabled) {
+  background-color: #2980b9;
+}
+
+.authSubmit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.authError {
+  color: var(--accent);
+  margin-top: 1rem;
+  text-align: center;
+  display: block;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .authTabs {
+    flex-direction: column;
+  }
+  
+  .authContent {
+    margin: 0 10px;
+  }
+}

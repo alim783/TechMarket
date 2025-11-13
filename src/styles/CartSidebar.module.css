@@ -1,0 +1,231 @@
+.cartSidebar {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: min(400px, 90vw);
+  height: 100vh;
+  background-color: white;
+  box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+
+.cartSidebar.open {
+  right: 0;
+}
+
+.cartHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border-bottom: 1px solid #eee;
+  background-color: var(--primary);
+  color: white;
+}
+
+.cartTitle {
+  font-size: var(--font-size-xl);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.closeCart {
+  background: none;
+  border: none;
+  color: white;
+  font-size: var(--font-size-xl);
+  cursor: pointer;
+  transition: var(--transition);
+  padding: 0.5rem;
+}
+
+.closeCart:hover {
+  color: var(--accent);
+}
+
+.cartContent {
+  flex: 1;
+  overflow-y: auto;
+  padding: clamp(0.75rem, 2vw, 1rem);
+}
+
+.cartItems {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.75rem, 2vw, 1rem);
+}
+
+.cartItem {
+  display: flex;
+  padding: clamp(0.75rem, 2vw, 1rem);
+  border: 1px solid #eee;
+  border-radius: 8px;
+  transition: var(--transition);
+  gap: 1rem;
+}
+
+.cartItem:hover {
+  box-shadow: var(--shadow);
+}
+
+.cartItemImage {
+  width: clamp(60px, 15vw, 80px);
+  height: clamp(60px, 15vw, 80px);
+  object-fit: contain;
+  border-radius: 4px;
+  background-color: #f8f9fa;
+  padding: 5px;
+  flex-shrink: 0;
+}
+
+.cartItemDetails {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.cartItemTitle {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  color: var(--dark);
+  font-size: var(--font-size-base);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cartItemPrice {
+  color: var(--primary);
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  font-size: var(--font-size-base);
+}
+
+.cartItemControls {
+  display: flex;
+  align-items: center;
+  margin-top: 0.5rem;
+  gap: 0.5rem;
+}
+
+.quantityBtn {
+  width: clamp(25px, 6vw, 30px);
+  height: clamp(25px, 6vw, 30px);
+  background-color: #f8f9fa;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: var(--font-size-base);
+}
+
+.quantityBtn:hover {
+  background-color: var(--primary);
+  color: white;
+}
+
+.itemQuantity {
+  margin: 0 clamp(0.3rem, 1vw, 0.5rem);
+  font-weight: bold;
+  min-width: 20px;
+  text-align: center;
+  font-size: var(--font-size-base);
+}
+
+.removeItem {
+  margin-left: auto;
+  color: var(--accent);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: var(--font-size-lg);
+  transition: var(--transition);
+  padding: 0.25rem;
+}
+
+.removeItem:hover {
+  transform: scale(1.1);
+}
+
+.cartEmpty {
+  text-align: center;
+  padding: clamp(1.5rem, 4vw, 2rem);
+  color: var(--gray);
+}
+
+.cartEmpty i {
+  font-size: clamp(2rem, 8vw, 3rem);
+  margin-bottom: 1rem;
+  display: block;
+  color: #ddd;
+}
+
+.cartFooter {
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border-top: 1px solid #eee;
+  background-color: #f8f9fa;
+}
+
+.cartTotal {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  font-size: var(--font-size-lg);
+  font-weight: bold;
+}
+
+.checkoutBtn {
+  width: 100%;
+  padding: clamp(0.75rem, 2vw, 1rem);
+  background-color: var(--secondary);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: var(--font-size-lg);
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.checkoutBtn:hover {
+  background-color: #27ae60;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .cartItem {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .cartItemImage {
+    margin-right: 0;
+    margin-bottom: 1rem;
+    align-self: center;
+  }
+
+  .cartItemControls {
+    justify-content: center;
+  }
+}
+
+/* Для больших экранов */
+@media (min-width: 1920px) {
+  .cartSidebar {
+    width: min(500px, 25vw);
+  }
+}
